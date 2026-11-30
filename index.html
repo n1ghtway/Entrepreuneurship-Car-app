@@ -7,6 +7,7 @@
   <title>driveback</title>
   <!-- Lien vers le manifest pour la PWA -->
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="https://n1ghtway.github.io/PWA/launchericon-192x192.png">
   <link rel="stylesheet" href="driveback_mobile_application_style.css">
 </head>
 <body>
@@ -14,6 +15,9 @@
     <header class="app-header">
       <div class="brand-mark">D</div>
       <strong class="brand-name">driveback</strong>
+      <button class="install-trigger" id="installAppBtn" aria-label="Installer l'application">
+        Installer
+      </button>
       <button class="icon-button" id="voiceButton" aria-label="Contrôle vocal" title="Contrôle vocal">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
       </button>
@@ -118,6 +122,34 @@
         <div class="modal-actions"><button class="secondary-button" id="cancelSOS">Annuler</button><button class="danger-button" id="confirmSOS">Appeler le 112</button></div>
       </div>
     </div>
+
+    <!-- Modale d'installation Android & iOS -->
+    <div class="modal-backdrop hidden" id="installModal">
+      <div class="modal-sheet">
+        <h2>Installer Driveback</h2>
+        <p>Choisissez votre appareil pour installer l'application en un clic :</p>
+        <div class="install-options">
+          <button class="primary-button install-choice" id="installAndroidBtn">
+            <span>Android</span>
+            <small>___REDACTED___ - Google Play package</small>
+          </button>
+          <button class="accent-button install-choice" id="installIosBtn">
+            <span>iPhone / iPad (iOS)</span>
+            <small>Driveback · Ajouter à l'écran d'accueil</small>
+          </button>
+        </div>
+        <div class="ios-guide hidden" id="iosGuideBox">
+          <strong>Installation sur iOS :</strong>
+          <p>1. Appuyez sur le bouton <b>Partager</b> (carré avec une flèche vers le haut) en bas de Safari.<br>
+             2. Sélectionnez <b>« Sur l'écran d'accueil »</b>.<br>
+             3. Confirmez le nom <b>Driveback</b> et appuyez sur <b>Ajouter</b>.</p>
+        </div>
+        <div class="modal-actions" style="margin-top:12px">
+          <button class="secondary-button" id="closeInstallModal">Fermer</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast hidden" id="toast"></div>
   </div>
   <script src="driveback_mobile_application_script.js"></script>

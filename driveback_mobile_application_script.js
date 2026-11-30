@@ -10,6 +10,8 @@ let micActive = false;
 let cameraActive = false;
 let toastTimer;
 let impactResetTimer;
+let deferredPrompt = null;
+
 let clips = [
   { id: 1, time: "Aujourd’hui 08:12", label: "Auto-sauvegardé · impact détecté", locked: true },
   { id: 2, time: "Hier 18:40", label: "Sauvegardé manuellement", locked: true }
@@ -95,6 +97,41 @@ function updateDashboard() {
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 }
+
+// --- GESTION DE L'INSTALLATION PWA / PACKAGES ---
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+$("installAppBtn").addEventListener("click", () => {
+  $("iosGuideBox").classList.add("hidden");
+  $("installModal").classList.remove("hidden");
+});
+
+$("closeInstallModal").addEventListener("click", () => {
+  $("installModal").classList.add("hidden");
+});
+
+$("installAndroidBtn").addEventListener("click", async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    $("installModal").classList.add("hidden");
+    if (outcome === "accepted") {
+      showToast("Installation de ___REDACTED___ - Google Play package lancée");
+    }
+  } else {
+    $("installModal").classList.add("hidden");
+    showToast("Package : ___REDACTED___ - Google Play package");
+  }
+});
+
+$("installIosBtn").addEventListener("click", () => {
+  $("iosGuideBox").classList.remove("hidden");
+  showToast("Suivez les 3 étapes pour installer Driveback sur iOS");
+});
 
 document.querySelectorAll(".tab-button").forEach(button => button.addEventListener("click", () => setTab(button.dataset.tab)));
 $("recordButton").addEventListener("click", () => { isRecording = !isRecording; updateDashboard(); });
