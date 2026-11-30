@@ -113,19 +113,10 @@ $("closeInstallModal").addEventListener("click", () => {
   $("installModal").classList.add("hidden");
 });
 
-$("installAndroidBtn").addEventListener("click", async () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    $("installModal").classList.add("hidden");
-    if (outcome === "accepted") {
-      showToast("Installation de ___REDACTED___ - Google Play package lancée");
-    }
-  } else {
-    $("installModal").classList.add("hidden");
-    showToast("Package : ___REDACTED___ - Google Play package");
-  }
+$("installAndroidBtn").addEventListener("click", () => {
+  // Le lien <a download> lance le téléchargement de l'APK tout seul
+  $("installModal").classList.add("hidden");
+  showToast("Téléchargement de Driveback.apk lancé");
 });
 
 $("installIosBtn").addEventListener("click", () => {

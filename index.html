@@ -735,10 +735,10 @@
                     <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4">
                         <!-- Android Button -->
                         <button onclick="triggerDownload('android')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-neon-green hover:bg-emerald-400 text-dark-950 font-extrabold text-base transition-all shadow-xl shadow-neon-green/25 flex items-center justify-center gap-3 cursor-pointer group">
-                            <i class="fa-brands fa-google-play text-xl group-hover:scale-110 transition-transform"></i>
+                            <i class="fa-brands fa-android text-2xl group-hover:scale-110 transition-transform"></i>
                             <div class="text-left">
                                 <div class="leading-none">Download for Android</div>
-                                <div class="text-[11px] font-semibold opacity-80 mt-1">___REDACTED___ - Google Play package</div>
+                                <div class="text-[11px] font-semibold opacity-80 mt-1">Driveback.apk • Android 8.0+</div>
                             </div>
                         </button>
 
@@ -1033,7 +1033,7 @@
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="text-xs font-bold uppercase tracking-wider text-neon-green">Android Package Guide</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
-                        How to install <span class="text-neon-green">___REDACTED___ - Google Play package</span>
+                        How to install <span class="text-neon-green">Driveback.apk</span>
                     </h2>
                 </div>
 
@@ -1045,7 +1045,7 @@
                         </div>
                         <h3 class="font-bold text-white mb-2">Download the Package</h3>
                         <p class="text-sm text-slate-400">
-                            Tap the Android button above to save <code class="text-slate-200 bg-dark-800 px-1.5 py-0.5 rounded">___REDACTED___ - Google Play package</code> onto your smartphone.
+                            Tap the Android button above to save <code class="text-slate-200 bg-dark-800 px-1.5 py-0.5 rounded">Driveback.apk</code> onto your smartphone.
                         </p>
                     </div>
 
@@ -1165,7 +1165,7 @@
                         <li><a href="#features" class="hover:text-neon-green transition-colors">6 Core Features</a></li>
                         <li><a href="#preview" class="hover:text-neon-green transition-colors">Interactive Dashboard Demo</a></li>
                         <li><a href="#installation" class="hover:text-neon-green transition-colors">Android & iOS Setup Guide</a></li>
-                        <li><button onclick="triggerDownload('android')" class="hover:text-neon-green transition-colors cursor-pointer text-left">___REDACTED___ - Google Play package</button></li>
+                        <li><button onclick="triggerDownload('android')" class="hover:text-neon-green transition-colors cursor-pointer text-left">Driveback for Android (APK)</button></li>
                         <li><button onclick="triggerDownload('ios')" class="hover:text-neon-green transition-colors cursor-pointer text-left">Driveback for iOS</button></li>
                     </ul>
                 </div>
@@ -1244,11 +1244,11 @@
             <div class="flex items-center justify-between mb-6">
                 <div class="flex items-center gap-3">
                     <div id="modal-platform-icon-box" class="w-10 h-10 rounded-xl bg-neon-green/15 text-neon-green flex items-center justify-center text-xl">
-                        <i id="modal-platform-icon" class="fa-brands fa-google-play"></i>
+                        <i id="modal-platform-icon" class="fa-brands fa-android"></i>
                     </div>
                     <div>
                         <h3 id="modal-platform-title" class="font-bold text-white text-lg">Android Package</h3>
-                        <p id="modal-platform-subtitle" class="text-xs text-slate-400">___REDACTED___ - Google Play package</p>
+                        <p id="modal-platform-subtitle" class="text-xs text-slate-400">Driveback.apk</p>
                     </div>
                 </div>
                 <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-dark-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
@@ -1256,15 +1256,16 @@
                 </button>
             </div>
 
-            <!-- Simulated Progress Bar (Android) -->
+            <!-- Android real download -->
             <div id="android-progress-section" class="mb-4">
-                <div class="flex justify-between text-xs font-semibold mb-2">
-                    <span id="download-status" class="text-neon-green">Preparing package...</span>
-                    <span id="download-percent" class="text-white">0%</span>
+                <div class="flex items-center gap-2 text-xs font-semibold mb-3 text-neon-green">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="download-status">Download started</span>
                 </div>
-                <div class="w-full h-2.5 bg-dark-800 rounded-full overflow-hidden">
-                    <div id="download-bar" class="h-full bg-gradient-to-r from-neon-green to-neon-blue w-0 transition-all duration-200"></div>
-                </div>
+                <a id="apk-link" href="https://github.com/n1ghtway/Entrepreuneurship-Car-app/releases/download/v1.0.0/Driveback.apk" download="Driveback.apk" class="w-full py-3 rounded-xl bg-neon-green hover:bg-emerald-400 text-dark-950 font-extrabold text-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download Driveback.apk</span>
+                </a>
             </div>
 
             <!-- iOS Direct Install Instructions -->
@@ -1284,7 +1285,7 @@
             </div>
 
             <p id="download-message" class="text-xs text-slate-400 leading-relaxed mb-6">
-                Your Android installation package is transferring. Once complete, open it from your browser downloads or notification shade.
+                Your download should start automatically. If nothing happens, tap the button above. Then open the file from your browser downloads and allow installation from this source if Android asks.
             </p>
 
             <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-dark-700 text-white font-semibold text-sm transition-colors cursor-pointer">
@@ -1520,35 +1521,17 @@
 
             // Android flow
             iconBox.className = 'w-10 h-10 rounded-xl bg-neon-green/15 text-neon-green flex items-center justify-center text-xl';
-            icon.className = 'fa-brands fa-google-play';
+            icon.className = 'fa-brands fa-android';
             title.textContent = 'Android Package Download';
-            subtitle.textContent = '___REDACTED___ - Google Play package';
+            subtitle.textContent = 'Driveback.apk';
             iosSection.classList.add('hidden');
             androidSection.classList.remove('hidden');
-            message.textContent = 'Your Android installation package is transferring. Once complete, open it from your browser downloads or notification shade.';
+            message.textContent = 'Your download should start automatically. If nothing happens, tap the button above. Then open the file from your browser downloads and allow installation from this source if Android asks.';
 
-            const bar = document.getElementById('download-bar');
-            const percentText = document.getElementById('download-percent');
-            const statusText = document.getElementById('download-status');
-
-            let progress = 0;
-            bar.style.width = '0%';
-            percentText.textContent = '0%';
-            statusText.textContent = 'Connecting to server...';
-
-            downloadInterval = setInterval(() => {
-                progress += Math.floor(Math.random() * 18) + 8;
-                if (progress >= 100) {
-                    progress = 100;
-                    clearInterval(downloadInterval);
-                    statusText.textContent = 'Package ready!';
-                    showToast('___REDACTED___ - Google Play package ready to install');
-                } else {
-                    statusText.textContent = 'Downloading package...';
-                }
-                bar.style.width = progress + '%';
-                percentText.textContent = progress + '%';
-            }, 220);
+            document.getElementById('download-status').textContent = 'Download started';
+            const apkLink = document.getElementById('apk-link');
+            if (apkLink) apkLink.click(); // starts the real APK download
+            showToast('Driveback.apk download started');
         }
 
         function closeModal() {
@@ -1598,7 +1581,7 @@
             terms: {
                 title: 'Terms of Service & Licensing',
                 body: `
-                    <p><strong>1. Personal Use License:</strong> DriveBack v1.0 is provided free of charge for personal, non-commercial use on compatible Android (___REDACTED___ - Google Play package) and iOS (Driveback) devices.</p>
+                    <p><strong>1. Personal Use License:</strong> DriveBack v1.0 is provided free of charge for personal, non-commercial use on compatible Android (Driveback.apk) and iOS (Driveback) devices.</p>
                     <p><strong>2. Service Interval Estimates:</strong> Maintenance calculations (oil changes, brake pads, tires) are estimates based on standard mileage intervals and user-entered odometer readings. Always consult your vehicle manufacturer's manual.</p>
                 `
             },
