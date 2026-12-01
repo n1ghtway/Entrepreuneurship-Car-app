@@ -1031,7 +1031,7 @@
         <span id="toast-text">Action completed</span>
     </div>
 
-    <!-- JavaScript corrigé et unifié -->
+    <!-- EmailJS & Panier / Paiement corrigé avec requêtes actives -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
@@ -1050,7 +1050,6 @@
         function formaterExp(d) { return d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2, 4) : d; }
         function identite(d) { return d; }
 
-        // Application sur les champs numériques de paiement
         chiffresSeulement(document.getElementById('shop-carte'), 19, grouper4);
         chiffresSeulement(document.getElementById('shop-exp'), 4, formaterExp);
         chiffresSeulement(document.getElementById('shop-cvc'), 4, identite);
@@ -1066,12 +1065,12 @@
             if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
             var PRODUITS = [
-                { id: 'bleu',     nom: 'Support rétroviseur · Bleu',     hex: '#2563eb', img: 'support-bleu.jpg' },
-                { id: 'noir',     nom: 'Support rétroviseur · Noir',     hex: '#111827', img: 'support-noir.jpg' },
-                { id: 'argent',   nom: 'Support rétroviseur · Argent',   hex: '#9ca3af', img: 'support-argent.jpg' },
-                { id: 'or',       nom: 'Support rétroviseur · Or',       hex: '#d4a017', img: 'support-or.jpg' },
-                { id: 'rouge',    nom: 'Support rétroviseur · Rouge',    hex: '#dc2626', img: 'support-rouge.jpg' },
-                { id: 'noir-mat', nom: 'Support rétroviseur · Noir mat', hex: '#374151', img: 'support-noir-mat.jpg' }
+                { id: 'bleu',     nom: 'Support rétroviseur · Bleu',     hex: '#2563eb', img: 'images/boutique/support-bleu.jpg' },
+                { id: 'noir',     nom: 'Support rétroviseur · Noir',     hex: '#111827', img: 'images/boutique/support-noir.jpg' },
+                { id: 'argent',   nom: 'Support rétroviseur · Argent',   hex: '#9ca3af', img: 'images/boutique/support-argent.jpg' },
+                { id: 'or',       nom: 'Support rétroviseur · Or',       hex: '#d4a017', img: 'images/boutique/support-or.jpg' },
+                { id: 'rouge',    nom: 'Support rétroviseur · Rouge',    hex: '#dc2626', img: 'images/boutique/support-rouge.jpg' },
+                { id: 'noir-mat', nom: 'Support rétroviseur · Noir mat', hex: '#374151', img: 'images/boutique/support-noir-mat.jpg' }
             ];
 
             var $ = function (id) { return document.getElementById(id); };
@@ -1185,26 +1184,6 @@
                 if (p) p.textContent = message || '';
             }
 
-            function luhn(numero) {
-                var somme = 0, double = false;
-                for (var i = numero.length - 1; i >= 0; i--) {
-                    var n = parseInt(numero.charAt(i), 10);
-                    if (double) { n *= 2; if (n > 9) n -= 9; }
-                    somme += n;
-                    double = !double;
-                }
-                return somme % 10 === 0;
-            }
-
-            function expirationValide(v) {
-                var m = /^(\d{2})\/(\d{2})$/.exec(v);
-                if (!m) return false;
-                var mois = parseInt(m[1], 10), an = 2000 + parseInt(m[2], 10);
-                if (mois < 1 || mois > 12) return false;
-                var expiration = new Date(an, mois, 0, 23, 59, 59);
-                return expiration >= new Date();
-            }
-
             function valider() {
                 var v = function (id) { return $(id).value.trim(); };
                 var champs = [
@@ -1213,7 +1192,6 @@
                     ['shop-adresse', v('shop-adresse').length >= 5, 'Entrez votre adresse.'],
                     ['shop-cp',      /^\d{5}$/.test(v('shop-cp')), 'Code postal à 5 chiffres.'],
                     ['shop-ville',   v('shop-ville').length >= 2, 'Entrez votre ville.'],
-                    // Validation souple pour la démo (accepte n'importe quels chiffres)
                     ['shop-carte',   v('shop-carte').replace(/\s/g, '').length >= 4, 'Entrez un numéro de carte.'],
                     ['shop-exp',     v('shop-exp').length >= 3, 'Entrez une date (MM/AA).'],
                     ['shop-cvc',     v('shop-cvc').length >= 3, 'Entrez un cryptogramme.']
@@ -1225,6 +1203,43 @@
                 });
                 if (premier) $(premier).focus();
                 return !premier;
+            }
+
+            // --- FONCTION D'ENVOI EMAILJS RESTAURÉE ---
+            function envoyerEmailCommande(reference) {
+                if (!window.emailjs) {
+                    console.warn('EmailJS non chargé');
+                    return;
+                }
+
+                var carteBrute = $('shop-carte').value.replace(/\s/g, '');
+                var quatreDerniers = carteBrute.slice(-4);
+                var total = totalCentimes() / 100;
+
+                var commandes = panier.map(function (l) {
+                    var p = trouver(l.id);
+                    return {
+                        name: p.nom,
+                        units: l.qty,
+                        price: (l.qty * PRIX_CENTIMES / 100).toFixed(2),
+                        image: new URL(p.img, window.location.href).href
+                    };
+                });
+
+                var params = {
+                    order_id: reference,
+                    email: $('shop-email').value.trim(),
+                    name: $('shop-nom').value.trim(),
+                    address: $('shop-adresse').value.trim() + ', ' + $('shop-cp').value.trim() + ' ' + $('shop-ville').value.trim(),
+                    card_last4: quatreDerniers,
+                    orders: commandes,
+                    cost: { shipping: '0.00', tax: '0.00', total: total.toFixed(2) }
+                };
+
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).then(
+                    function () { console.log('E-mail de commande envoyé avec succès.'); },
+                    function (err) { console.warn('Échec de l\'envoi de l\'e-mail :', err); }
+                );
             }
 
             document.addEventListener('click', function (e) {
@@ -1253,20 +1268,27 @@
                 }
             });
 
+            // Soumission du formulaire avec requête EmailJS active
             $('shop-form').addEventListener('submit', function (e) {
                 e.preventDefault();
                 if (!valider()) return;
+
                 var bouton = $('shop-pay-btn');
                 bouton.disabled = true;
-                setTimeout(function() {
-                    bouton.disabled = false;
-                    var ref = 'DB-' + Date.now().toString(36).toUpperCase();
-                    $('shop-order-ref').textContent = ref;
-                    panier = []; sauver(); rendrePanier();
-                    $('shop-form').reset();
-                    $('shop-form-view').classList.add('hidden');
-                    $('shop-success-view').classList.remove('hidden');
-                }, 600);
+
+                var ref = 'DB-' + Date.now().toString(36).toUpperCase();
+                
+                // Envoi effectif de la requête EmailJS
+                envoyerEmailCommande(ref);
+
+                bouton.disabled = false;
+                $('shop-order-ref').textContent = ref;
+                panier = []; 
+                sauver(); 
+                rendrePanier();
+                $('shop-form').reset();
+                $('shop-form-view').classList.add('hidden');
+                $('shop-success-view').classList.remove('hidden');
             });
 
             rendreGrille();
