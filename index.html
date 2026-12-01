@@ -714,12 +714,14 @@
 
     <!-- Hero Section -->
     <section id="preview" class="relative pt-12 pb-24 lg:pt-20 lg:pb-32 overflow-hidden">
+        <!-- Background Glow -->
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-neon-green/10 blur-[120px] rounded-full pointer-events-none"></div>
         <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-neon-blue/10 blur-[120px] rounded-full pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
                 
+                <!-- Text & Download Column -->
                 <div class="lg:col-span-7 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-800 border border-slate-700/80 text-xs font-semibold text-neon-green mb-6">
                         <span class="w-2 h-2 rounded-full bg-neon-green animate-ping"></span>
@@ -734,7 +736,9 @@
                         Drive with total peace of mind using DriveBack. Precision GPS speedometer, built-in live dashcam, instant 911/112 emergency call button, and automated vehicle maintenance log in one lightweight app.
                     </p>
 
+                    <!-- Action Buttons (Android & iOS) -->
                     <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <!-- Android Button -->
                         <button onclick="triggerDownload('android')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-neon-green hover:bg-emerald-400 text-dark-950 font-extrabold text-base transition-all shadow-xl shadow-neon-green/25 flex items-center justify-center gap-3 cursor-pointer group">
                             <i class="fa-brands fa-android text-2xl group-hover:scale-110 transition-transform"></i>
                             <div class="text-left">
@@ -743,6 +747,7 @@
                             </div>
                         </button>
 
+                        <!-- iOS Button -->
                         <button onclick="triggerDownload('ios')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-200 text-dark-950 font-extrabold text-base transition-all shadow-xl shadow-white/10 flex items-center justify-center gap-3 cursor-pointer group">
                             <i class="fa-brands fa-apple text-2xl group-hover:scale-110 transition-transform"></i>
                             <div class="text-left">
@@ -751,8 +756,32 @@
                             </div>
                         </button>
                     </div>
+
+                    <div class="mt-4 flex justify-center lg:justify-start">
+                        <a href="#features" class="text-sm font-semibold text-slate-400 hover:text-neon-green transition-colors inline-flex items-center gap-2 py-2">
+                            <span>Explore the 6 driving tools</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-6 pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400 font-medium">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-neon-green"></i>
+                            <span>100% Free & Ad-Free</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen text-neon-blue"></i>
+                            <span>Android 8.0+ & iOS 14+</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-database text-neon-green"></i>
+                            <span>Local offline storage</span>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Interactive Driveback Phone Prototype Column -->
                 <div class="lg:col-span-5 flex justify-center">
                     <div class="driveback-embed">
                         <div class="phone" id="ph">
@@ -871,6 +900,7 @@
                                 </button>
                             </div>
 
+                            <!-- Fullscreen Map Overlay -->
                             <div class="ov" id="ov">
                                 <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
                                     <rect width="640" height="300" fill="#e9eee4"/>
@@ -904,14 +934,15 @@
                                 </div>
                             </div>
                         </div>
+                        <p class="cap">Interactive prototype · tap the tabs, simulate an impact, check a garage quote.</p>
                     </div>
                 </div>
 
             </div>
         </div>
     </section>
-    
-<!-- 6 Features Section -->
+
+    <!-- 6 Features Section -->
     <section id="features" class="py-20 bg-dark-900/50 border-y border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -995,14 +1026,14 @@
             </div>
         </div>
     </section>
-    
-    <!-- Boutique -->
+
+    <!-- Boutique : supports téléphone -->
     <section id="boutique" class="py-20 border-y border-slate-800/80 bg-dark-900/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="inline-block px-3 py-1 rounded-full bg-neon-green/10 text-neon-green text-xs font-bold uppercase tracking-wider mb-4">Boutique</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Supports téléphone pour rétroviseur</h2>
-                <p class="text-slate-400">Fixez votre téléphone au rétroviseur pour la dashcam et la navigation. Tous les modèles sont à <strong class="text-white">14,99 €</strong>.</p>
+                <p class="text-slate-400">Fixez votre téléphone au rétroviseur pour la dashcam et la navigation. Choisissez votre couleur : tous les modèles sont à <strong class="text-white">14,99 €</strong>.</p>
             </div>
             <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
@@ -1108,13 +1139,121 @@
 
         </div>
     </section>
-    
-    <!-- Footer -->
+
+    <!-- Comprehensive Footer (Who We Are, Policies, Credits & Legal) -->
     <footer class="border-t border-slate-800/80 bg-dark-950 pt-16 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
-            © <span id="current-year">2026</span> <strong class="text-slate-300">DriveBack Project</strong>. All rights reserved.
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
+                
+                <!-- Brand & Who We Are -->
+                <div class="lg:col-span-5">
+                    <a href="#" class="flex items-center gap-2.5 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-neon-green to-neon-blue flex items-center justify-center text-dark-950 font-black text-sm">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <span class="text-xl font-extrabold tracking-tight text-white">
+                            Drive<span class="text-neon-green">Back</span>
+                        </span>
+                    </a>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Who We Are</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5 max-w-md">
+                        DriveBack is an independent mobile software project built by automotive and mobile enthusiasts. Our mission is to turn any everyday smartphone into a safe, privacy-first, and distraction-free driving companion—with zero ads and zero subscriptions.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#preview" aria-label="GitHub" class="w-9 h-9 rounded-xl bg-dark-900 border border-slate-800 hover:border-neon-green/50 text-slate-400 hover:text-neon-green flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="#preview" aria-label="X Twitter" class="w-9 h-9 rounded-xl bg-dark-900 border border-slate-800 hover:border-neon-blue/50 text-slate-400 hover:text-neon-blue flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a href="#preview" aria-label="Discord" class="w-9 h-9 rounded-xl bg-dark-900 border border-slate-800 hover:border-neon-green/50 text-slate-400 hover:text-neon-green flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                        <a href="mailto:support@DriveBack-app.dev" aria-label="Email Support" class="w-9 h-9 rounded-xl bg-dark-900 border border-slate-800 hover:border-neon-blue/50 text-slate-400 hover:text-neon-blue flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product & Navigation -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Product & Resources</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#features" class="hover:text-neon-green transition-colors">6 Core Features</a></li>
+                        <li><a href="#preview" class="hover:text-neon-green transition-colors">Interactive Dashboard Demo</a></li>
+                        <li><a href="#installation" class="hover:text-neon-green transition-colors">Android & iOS Setup Guide</a></li>
+                        <li><button onclick="triggerDownload('android')" class="hover:text-neon-green transition-colors cursor-pointer text-left">Driveback for Android (APK)</button></li>
+                        <li><button onclick="triggerDownload('ios')" class="hover:text-neon-green transition-colors cursor-pointer text-left">Driveback for iOS</button></li>
+                    </ul>
+                </div>
+
+                <!-- Legal & Policies -->
+                <div class="lg:col-span-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Legal & Policies</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>
+                            <button onclick="openLegalModal('privacy')" class="hover:text-neon-green transition-colors cursor-pointer text-left">
+                                Privacy Policy (Offline-First Data)
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openLegalModal('terms')" class="hover:text-neon-green transition-colors cursor-pointer text-left">
+                                Terms of Service & Licensing
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openLegalModal('cookies')" class="hover:text-neon-green transition-colors cursor-pointer text-left">
+                                Cookie Policy
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="openLegalModal('safety')" class="hover:text-neon-green transition-colors cursor-pointer text-left">
+                                Road Safety Disclaimer
+                            </button>
+                        </li>
+                        <li>
+                            <button onclick="resetCookieBanner()" class="text-xs text-slate-500 hover:text-slate-300 underline underline-offset-4 transition-colors cursor-pointer mt-1">
+                                Manage Cookie Preferences
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Credits & Copyright Bar -->
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div class="text-center md:text-left">
+                    © <span id="current-year">2026</span> <strong class="text-slate-300">DriveBack Project</strong>. All rights reserved.
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 text-slate-500">
+                    <span>Android™ is a trademark of Google LLC. iOS is a trademark of Apple Inc.</span>
+                    <span>•</span>
+                    <span>Drive safely & obey local traffic laws.</span>
+                </div>
+            </div>
         </div>
     </footer>
+
+    <!-- Legal Policy Reader Modal -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-4 pb-4 border-b border-slate-800">
+                <h3 id="legal-modal-title" class="font-bold text-white text-lg">Policy</h3>
+                <button onclick="closeLegalModal()" class="w-8 h-8 rounded-lg bg-dark-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="legal-modal-body" class="text-sm text-slate-300 space-y-3 leading-relaxed max-h-80 overflow-y-auto pr-1">
+                <!-- Content populated dynamically -->
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800 flex justify-end">
+                <button onclick="closeLegalModal()" class="px-5 py-2.5 rounded-xl bg-neon-green hover:bg-emerald-400 text-dark-950 font-bold text-xs cursor-pointer transition-colors">
+                    Understood
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Panier (tiroir à droite) -->
     <div id="shop-cart-overlay" data-shop-close-cart class="fixed inset-0 z-[60] hidden bg-black/70 backdrop-blur-sm"></div>
@@ -1138,10 +1277,16 @@
     <!-- Paiement -->
     <div id="shop-checkout" class="fixed inset-0 z-[62] hidden items-start sm:items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-dark-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl my-auto">
+
+            <!-- Formulaire -->
             <div id="shop-form-view">
                 <div class="flex items-center justify-between mb-5">
                     <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-credit-card text-neon-green"></i> Paiement</h3>
                     <button type="button" data-shop-close-checkout aria-label="Fermer" class="w-9 h-9 rounded-xl bg-dark-800 hover:bg-dark-700 text-slate-300 hover:text-white transition-colors"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="mb-5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs px-4 py-3 leading-relaxed">
+                    <strong>Mode démo :</strong> aucun paiement réel n'est effectué. Le numéro de carte complet et le cryptogramme ne sont ni enregistrés ni envoyés. Vos nom, e-mail, adresse et articles commandés sont transmis par e-mail au vendeur pour traiter la commande.
                 </div>
 
                 <div id="shop-summary" class="mb-5 rounded-xl bg-dark-800 border border-slate-700/60 p-4 text-sm text-slate-300 space-y-1"></div>
@@ -1178,7 +1323,7 @@
                     <div class="pt-2 border-t border-slate-800">
                         <p class="text-sm font-bold text-white mt-4 mb-3 flex items-center gap-2"><i class="fa-solid fa-credit-card text-neon-green"></i> Carte bancaire</p>
                         <div>
-                            <label for="shop-carte" class="block text-xs font-semibold text-slate-300 mb-1.5">Numéro de carte</label>
+                            <label for="shop-carte" class="block text-xs font-semibold text-slate-300 mb-1.5">Numéro de carte <span class="text-slate-500 font-normal">(chiffres uniquement)</span></label>
                             <input id="shop-carte" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="23" class="w-full rounded-xl bg-dark-800 border border-slate-700 focus:border-neon-green focus:outline-none px-4 py-3 text-white text-sm tracking-widest placeholder-slate-500" placeholder="1234 5678 9012 3456">
                             <p class="text-xs text-red-400 mt-1 min-h-[1rem]" data-err-for="shop-carte"></p>
                         </div>
@@ -1202,284 +1347,756 @@
                 </form>
             </div>
 
+            <!-- Confirmation -->
             <div id="shop-success-view" class="hidden text-center py-6">
                 <div class="w-16 h-16 mx-auto rounded-full bg-neon-green/15 text-neon-green flex items-center justify-center text-3xl mb-5"><i class="fa-solid fa-check"></i></div>
                 <h3 class="text-xl font-bold text-white mb-2">Commande confirmée</h3>
                 <p class="text-slate-400 text-sm mb-1">Référence : <span id="shop-order-ref" class="font-mono text-white"></span></p>
-                <button type="button" data-shop-close-checkout class="mt-6 px-6 py-3 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-white font-bold text-sm transition-colors">Fermer</button>
+                <p class="text-amber-200 text-xs mb-6">Mode démo : aucun paiement réel n'a été effectué. Un e-mail récapitulatif a été envoyé au vendeur.</p>
+                <button type="button" data-shop-close-checkout class="px-6 py-3 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-white font-bold text-sm transition-colors">Fermer</button>
             </div>
         </div>
     </div>
 
-    <!-- Global Toast -->
+    <!-- Download / Install Modal (Android & iOS) -->
+    <div id="download-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-dark-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div id="modal-platform-icon-box" class="w-10 h-10 rounded-xl bg-neon-green/15 text-neon-green flex items-center justify-center text-xl">
+                        <i id="modal-platform-icon" class="fa-brands fa-android"></i>
+                    </div>
+                    <div>
+                        <h3 id="modal-platform-title" class="font-bold text-white text-lg">Android Package</h3>
+                        <p id="modal-platform-subtitle" class="text-xs text-slate-400">Driveback.apk</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-dark-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Android real download -->
+            <div id="android-progress-section" class="mb-4">
+                <div class="flex items-center gap-2 text-xs font-semibold mb-3 text-neon-green">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span id="download-status">Download started</span>
+                </div>
+                <a id="apk-link" href="https://github.com/n1ghtway/Entrepreuneurship-Car-app/releases/download/v1.0.0/Driveback.apk" download="Driveback.apk" class="w-full py-3 rounded-xl bg-neon-green hover:bg-emerald-400 text-dark-950 font-extrabold text-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download Driveback.apk</span>
+                </a>
+            </div>
+
+            <!-- iOS : choix entre 2 solutions -->
+            <div id="ios-link-wrapper" class="hidden mb-4 space-y-3">
+                <p class="text-xs font-semibold text-slate-300">Choose how to get Driveback on iOS:</p>
+                <a id="pwa-link" href="https://n1ghtway.github.io/PWA/" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-white hover:bg-slate-200 text-dark-950 font-extrabold text-sm transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Option 1 · Open the Driveback link</span>
+                </a>
+                <button type="button" onclick="showIosSteps()" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-apple"></i>
+                    <span>Option 2 · Install from this page</span>
+                </button>
+            </div>
+
+            <!-- iOS Direct Install Instructions -->
+            <div id="ios-install-section" class="hidden mb-6 bg-dark-800/80 border border-slate-700/80 rounded-2xl p-4 space-y-3 text-xs text-slate-300">
+                <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-neon-blue/20 text-neon-blue font-bold flex items-center justify-center shrink-0">1</span>
+                    <span>In Safari, tap the <strong>Share</strong> button <i class="fa-solid fa-arrow-up-from-bracket text-neon-blue mx-1"></i> in Safari's bottom bar.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-neon-blue/20 text-neon-blue font-bold flex items-center justify-center shrink-0">2</span>
+                    <span>Scroll down and select <strong>“Add to Home Screen”</strong>.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-neon-blue/20 text-neon-blue font-bold flex items-center justify-center shrink-0">3</span>
+                    <span>Tap <strong>Add</strong> to install <strong>Driveback</strong> on your iPhone.</span>
+                </div>
+            </div>
+
+            <p id="download-message" class="text-xs text-slate-400 leading-relaxed mb-6">
+                Your download should start automatically. If nothing happens, tap the button above. Then open the file from your browser downloads and allow installation from this source if Android asks.
+            </p>
+
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-dark-800 hover:bg-dark-700 text-white font-semibold text-sm transition-colors cursor-pointer">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Global Page Toast Notification -->
     <div id="toast-notification" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-dark-800 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
         <i id="toast-icon" class="fa-solid fa-circle-check text-neon-green text-lg"></i>
         <span id="toast-text">Action completed</span>
     </div>
 
-    <!-- EmailJS & Panier / Paiement corrigé avec requêtes actives -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+    <!-- Cookie Consent Pop-up Banner -->
+    <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 translate-y-32 opacity-0 pointer-events-none transition-all duration-500 ease-out bg-dark-900/95 backdrop-blur-xl border border-white/10 rounded-3xl p-5 shadow-2xl shadow-black/80">
+        <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-neon-green/10 border border-neon-green/20 text-neon-green flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-cookie-bite"></i>
+            </div>
+            <div class="flex-1">
+                <h4 class="text-sm font-bold text-white mb-1">We value your privacy</h4>
+                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                    We use lightweight cookies to enhance your browsing experience, remember your preferences, and monitor app download performance.
+                </p>
+                <div class="flex items-center justify-end gap-2.5">
+                    <button onclick="handleCookieChoice('declined')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-slate-300 hover:text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer">
+                        Essential Only
+                    </button>
+                    <button onclick="handleCookieChoice('accepted')" class="px-4 py-2 rounded-xl bg-neon-green hover:bg-emerald-400 text-dark-950 text-xs font-extrabold shadow-lg shadow-neon-green/20 transition-all cursor-pointer">
+                        Accept All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JavaScript -->
     <script>
+        // Set dynamic year in footer
         document.getElementById('current-year').textContent = new Date().getFullYear();
 
-        // --- GESTIONNAIRE DE SAISIE CORRIGÉ (SANS BLOCAGE MOBILE) ---
+        // --- DRIVEBACK INTERACTIVE PROTOTYPE SCRIPT ---
+        (function() {
+            const $ = id => document.getElementById(id), p = n => String(n).padStart(2, '0');
+            let rec = true, rs = 0, speed = 52, trip = 47 * 60, lim = 120;
+
+            function dbToast(t) {
+                const e = $('db-toast');
+                e.textContent = t;
+                e.classList.add('on');
+                clearTimeout(dbToast.h);
+                dbToast.h = setTimeout(() => e.classList.remove('on'), 2600);
+            }
+
+            document.querySelectorAll('.driveback-embed .db-nav button').forEach(b => b.onclick = () => {
+                document.querySelectorAll('.driveback-embed .db-nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+                document.querySelectorAll('.driveback-embed .screen').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+                $('ph').querySelector('.db-main').scrollTop = 0;
+            });
+
+            const clips = [['Today 08:12', 'Auto-saved · impact detected'], ['Yesterday 18:40', 'Saved manually']];
+            function drawClips() {
+                $('clips').innerHTML = clips.map(c => `<div class="card clip"><div class="th"></div><div><b>${c[0]}</b><span>${c[1]}</span></div><span class="tag">Locked</span></div>`).join('');
+            }
+            drawClips();
+
+            $('recBtn').onclick = () => {
+                rec = !rec;
+                $('recBtn').innerHTML = rec ? 'Recording<small>Tap to stop</small>' : 'Paused<small>Tap to record</small>';
+                $('recChip').classList.toggle('paused', !rec);
+                $('recChip2').classList.toggle('paused', !rec);
+                $('recChip3').classList.toggle('paused', !rec);
+            };
+
+            $('impact').onclick = () => {
+                if (!rec) { dbToast('Start recording first'); return; }
+                const d = new Date();
+                $('gf').textContent = 'G-sensor 3.8 g';
+                clips.unshift(['Today ' + p(d.getHours()) + ':' + p(d.getMinutes()), 'Auto-saved · impact detected']);
+                drawClips();
+                dbToast('Impact detected · clip saved and locked');
+                setTimeout(() => $('gf').textContent = 'G-sensor 0.1 g', 2500);
+            };
+
+            $('sos').onclick = () => $('sheet').classList.add('on');
+            $('no').onclick = () => $('sheet').classList.remove('on');
+            $('yes').onclick = () => {
+                $('sheet').classList.remove('on');
+                dbToast('Demo only · no call was made');
+            };
+
+            const items = [
+                ['Engine oil change', 'In about 1,200 km', 'soon', 'Soon', 'Old oil wears the engine. Book a visit within a month so you can plan the cost.', 60, 90],
+                ['Battery check', 'Within 2 weeks', 'soon', 'Soon', 'Older batteries often fail first in cold weather. A quick test usually costs little.', 0, 20],
+                ['Tyre pressure', 'Checked 5 days ago', 'ok', 'OK', 'Nothing to do now. We remind you again in 3 weeks.', 0, 5],
+                ['Technical inspection', 'In 3 weeks', 'now', 'Book', 'The inspection date is close. Book a slot now to avoid a fine.', 80, 100]
+            ];
+
+            $('mlist').innerHTML = items.map((m, i) => `
+                <div class="card mi" id="m${i}">
+                    <button class="top" aria-expanded="false">
+                        <div><b>${m[0]}</b><span>${m[1]}</span></div>
+                        <span class="badge ${m[2]}">${m[3]}</span>
+                    </button>
+                    <div class="det">${m[4]}<br><b>Typical price: €${m[5]}–${m[6]}</b><br><br>Got a garage quote?<br>
+                        <input type="number" min="0" placeholder="€" id="q${i}"> 
+                        <button class="chk" data-i="${i}">Is it fair?</button>
+                        <div class="res" id="r${i}"></div>
+                    </div>
+                </div>`).join('');
+
+            document.querySelectorAll('.driveback-embed .mi .top').forEach(b => b.onclick = () => {
+                const c = b.closest('.mi');
+                c.classList.toggle('open');
+                b.setAttribute('aria-expanded', c.classList.contains('open'));
+            });
+
+            document.querySelectorAll('.driveback-embed .chk').forEach(b => b.onclick = () => {
+                const i = b.dataset.i, v = parseFloat($('q' + i).value), m = items[i], r = $('r' + i);
+                if (isNaN(v)) { r.textContent = 'Enter the quote amount.'; return; }
+                if (v <= m[6] * 1.15) {
+                    r.style.color = '#1c6b47';
+                    r.textContent = 'Fair price. Within the usual range.';
+                } else {
+                    r.style.color = '#a02525';
+                    r.textContent = 'Higher than usual. Ask for a detailed quote.';
+                }
+            });
+
+            $('mic').onclick = () => {
+                const b = $('mic');
+                b.classList.add('on');
+                dbToast('Listening… try “Navigate home”');
+                setTimeout(() => b.classList.remove('on'), 3000);
+            };
+
+            function fmt(s) {
+                return Math.floor(s / 3600) + ':' + p(Math.floor(s % 3600 / 60));
+            }
+
+            function drawTrip() {
+                lim = +$('lvl').value * 60;
+                $('tt').textContent = fmt(trip);
+                $('arc').style.strokeDashoffset = 565 * (1 - Math.min(trip / lim, 1));
+                const f = $('fat');
+                f.classList.toggle('on', trip >= lim);
+                $('fatH').textContent = fmt(trip).replace(':', ' h ') + ' min';
+            }
+
+            function openMap(on) {
+                const ph = $('ph'), o = $('ov');
+                if (on) {
+                    const W = ph.clientWidth, H = ph.clientHeight;
+                    o.style.width = H + 'px';
+                    o.style.height = W + 'px';
+                    o.style.transformOrigin = 'top left';
+                    o.style.transform = 'translateX(' + W + 'px) rotate(90deg)';
+                }
+                o.classList.toggle('on', on);
+            }
+
+            $('map').onclick = () => openMap(true);
+            $('map').onkeydown = e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openMap(true);
+                }
+            };
+            $('xb').onclick = () => openMap(false);
+            $('lvl').onchange = drawTrip;
+            $('skip').onclick = () => { trip = 115 * 60; drawTrip(); };
+            $('brk').onclick = () => { trip = 0; drawTrip(); dbToast('Break logged · timer reset'); };
+            drawTrip();
+
+            setInterval(() => {
+                trip++;
+                if (rec) rs++;
+                speed = Math.max(40, Math.min(62, speed + Math.round(Math.random() * 6 - 3)));
+                $('spd1').textContent = $('spd2').textContent = $('spd3').textContent = speed;
+                $('spdAlert').classList.toggle('on', speed > 50);
+                $('fsAlert').classList.toggle('on', speed > 50);
+                $('recT').textContent = $('recT2').textContent = $('recT3').textContent = 'REC ' + p(Math.floor(rs / 3600)) + ':' + p(Math.floor(rs % 3600 / 60)) + ':' + p(rs % 60);
+                if (trip % 5 === 0) drawTrip();
+                if (trip === lim && rec) dbToast('Fatigue reminder: take a break soon');
+            }, 1000);
+        })();
+
+        // --- GLOBAL SITE SCRIPTS ---
+        let toastTimeout;
+        function showToast(message, iconClass = 'fa-circle-check text-neon-green') {
+            const toast = document.getElementById('toast-notification');
+            const toastText = document.getElementById('toast-text');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastText.textContent = message;
+            toastIcon.className = `fa-solid ${iconClass} text-lg`;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // Download / Install Modal (Android & iOS)
+        let downloadInterval;
+        function triggerDownload(platform = 'android') {
+            const modal = document.getElementById('download-modal');
+            const iconBox = document.getElementById('modal-platform-icon-box');
+            const icon = document.getElementById('modal-platform-icon');
+            const title = document.getElementById('modal-platform-title');
+            const subtitle = document.getElementById('modal-platform-subtitle');
+            const androidSection = document.getElementById('android-progress-section');
+            const iosSection = document.getElementById('ios-install-section');
+            const message = document.getElementById('download-message');
+
+            clearInterval(downloadInterval);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const iosLink = document.getElementById('ios-link-wrapper');
+
+            if (platform === 'ios') {
+                iosLink.classList.remove('hidden');
+                iosSection.classList.add('hidden');
+                iconBox.className = 'w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center text-2xl';
+                icon.className = 'fa-brands fa-apple';
+                title.textContent = 'Install Driveback (iOS)';
+                subtitle.textContent = 'Driveback • iPhone & iPad';
+                androidSection.classList.add('hidden');
+                message.textContent = 'Pick option 1 to open the Driveback link, or option 2 to follow the steps and add it to your home screen from this page.';
+                showToast('Choose how to install Driveback on iOS', 'fa-apple text-white');
+                return;
+            }
+
+            // Android flow
+            iosLink.classList.add('hidden');
+            iconBox.className = 'w-10 h-10 rounded-xl bg-neon-green/15 text-neon-green flex items-center justify-center text-xl';
+            icon.className = 'fa-brands fa-android';
+            title.textContent = 'Android Package Download';
+            subtitle.textContent = 'Driveback.apk';
+            iosSection.classList.add('hidden');
+            androidSection.classList.remove('hidden');
+            message.textContent = 'Your download should start automatically. If nothing happens, tap the button above. Then open the file from your browser downloads and allow installation from this source if Android asks.';
+
+            document.getElementById('download-status').textContent = 'Download started';
+            const apkLink = document.getElementById('apk-link');
+            if (apkLink) apkLink.click(); // starts the real APK download
+            showToast('Driveback.apk download started');
+        }
+
+        // iOS option 2 : afficher les étapes d'installation depuis cette page
+        function showIosSteps() {
+            document.getElementById('ios-install-section').classList.remove('hidden');
+            document.getElementById('download-message').textContent = 'Open this page in Safari, then follow the 3 steps above to add Driveback to your home screen.';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('download-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            clearInterval(downloadInterval);
+        }
+
+        // Cookie Consent Banner Logic
+        const cookieBanner = document.getElementById('cookie-banner');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const consent = localStorage.getItem('DriveBack_cookie_consent');
+            if (!consent) {
+                setTimeout(() => {
+                    cookieBanner.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+                }, 900);
+            }
+        });
+
+        function handleCookieChoice(choice) {
+            localStorage.setItem('DriveBack_cookie_consent', choice);
+            cookieBanner.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+            if (choice === 'accepted') {
+                showToast('All cookies accepted. Thank you!', 'fa-cookie-bite text-neon-green');
+            } else {
+                showToast('Essential cookies only saved.', 'fa-shield-halved text-neon-blue');
+            }
+        }
+
+        function resetCookieBanner() {
+            localStorage.removeItem('DriveBack_cookie_consent');
+            cookieBanner.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+        }
+
+        // Legal Policies Modal Content
+        const legalTexts = {
+            privacy: {
+                title: 'Privacy Policy',
+                body: `
+                    <p><strong>1. Local-First Architecture:</strong> DriveBack is built with privacy at its core. Your GPS speed, parked car coordinates, dashcam preview, and vehicle maintenance logs are processed and stored locally on your device.</p>
+                    <p><strong>2. Zero Data Selling:</strong> We do not collect, sell, or transmit your personal driving routes or vehicle details to external advertising servers.</p>
+                    <p><strong>3. App Permissions:</strong> Location, Camera, and Phone permissions are strictly used on-device to power the speedometer, dashcam feed, and emergency dialer.</p>
+                `
+            },
+            terms: {
+                title: 'Terms of Service & Licensing',
+                body: `
+                    <p><strong>1. Personal Use License:</strong> DriveBack v1.0 is provided free of charge for personal, non-commercial use on compatible Android (Driveback.apk) and iOS (Driveback) devices.</p>
+                    <p><strong>2. Service Interval Estimates:</strong> Maintenance calculations (oil changes, brake pads, tires) are estimates based on standard mileage intervals and user-entered odometer readings. Always consult your vehicle manufacturer's manual.</p>
+                `
+            },
+            cookies: {
+                title: 'Cookie Policy',
+                body: `
+                    <p><strong>1. Essential Storage:</strong> This website uses browser local storage solely to remember your cookie consent choice so you are not prompted repeatedly.</p>
+                    <p><strong>2. Performance Metrics:</strong> If you select "Accept All", anonymous aggregate download counters may be used to measure release stability.</p>
+                `
+            },
+            safety: {
+                title: 'Road Safety Disclaimer',
+                body: `
+                    <p><strong>1. Hands-Free Operation:</strong> Never interact with your smartphone screen while the vehicle is in motion. Configure your route and mount your device securely on a dashboard or windshield holder before driving.</p>
+                    <p><strong>2. Maintenance Entries:</strong> Only enter odometer readings and vehicle service records when safely parked with the engine off.</p>
+                    <p><strong>3. GPS Accuracy:</strong> Satellite speed readings may vary slightly in tunnels, dense urban canyons, or severe weather conditions.</p>
+                `
+            }
+        };
+
+        function openLegalModal(type) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('legal-modal-title');
+            const body = document.getElementById('legal-modal-body');
+
+            title.textContent = legalTexts[type].title;
+            body.innerHTML = legalTexts[type].body;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+
+    <!-- EmailJS : envoie l'e-mail de confirmation de commande au vendeur -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        var PRIX_CENTIMES = 1499; // 14,99 € pour tous les produits
+
+        // Identifiants EmailJS (compte driveback)
+        var EMAILJS_PUBLIC_KEY = '89hiQb7QO0KOPfEoP';
+        var EMAILJS_SERVICE_ID = 'service_6951otk';
+        var EMAILJS_TEMPLATE_ID = 'template_d2y719a';
+        if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+        // Pour renommer ou changer une image, modifiez cette liste
+        var PRODUITS = [
+            { id: 'bleu',     nom: 'Support rétroviseur · Bleu',     hex: '#2563eb', img: 'images/boutique/support-bleu.jpg' },
+            { id: 'noir',     nom: 'Support rétroviseur · Noir',     hex: '#111827', img: 'images/boutique/support-noir.jpg' },
+            { id: 'argent',   nom: 'Support rétroviseur · Argent',   hex: '#9ca3af', img: 'images/boutique/support-argent.jpg' },
+            { id: 'or',       nom: 'Support rétroviseur · Or',       hex: '#d4a017', img: 'images/boutique/support-or.jpg' },
+            { id: 'rouge',    nom: 'Support rétroviseur · Rouge',    hex: '#dc2626', img: 'images/boutique/support-rouge.jpg' },
+            { id: 'noir-mat', nom: 'Support rétroviseur · Noir mat', hex: '#374151', img: 'images/boutique/support-noir-mat.jpg' }
+        ];
+
+        var $ = function (id) { return document.getElementById(id); };
+        var euro = function (centimes) { return (centimes / 100).toFixed(2).replace('.', ',') + ' €'; };
+        var trouver = function (id) { return PRODUITS.filter(function (p) { return p.id === id; })[0]; };
+        var toast = function (msg) { if (typeof showToast === 'function') showToast(msg); };
+
+        // ---------- Panier ----------
+        var panier = charger();
+
+        function charger() {
+            try {
+                var data = JSON.parse(localStorage.getItem('driveback_panier') || '[]');
+                if (!Array.isArray(data)) return [];
+                return data.filter(function (l) {
+                    return l && trouver(l.id) && Number.isInteger(l.qty) && l.qty > 0 && l.qty <= 99;
+                });
+            } catch (e) { return []; }
+        }
+        function sauver() {
+            try { localStorage.setItem('driveback_panier', JSON.stringify(panier)); } catch (e) {}
+        }
+        function totalCentimes() {
+            return panier.reduce(function (s, l) { return s + l.qty * PRIX_CENTIMES; }, 0);
+        }
+        function nbArticles() {
+            return panier.reduce(function (s, l) { return s + l.qty; }, 0);
+        }
+
+        function ajouter(id) {
+            var ligne = panier.filter(function (l) { return l.id === id; })[0];
+            if (ligne) { ligne.qty = Math.min(99, ligne.qty + 1); } else { panier.push({ id: id, qty: 1 }); }
+            sauver(); rendrePanier();
+            toast('Ajouté au panier');
+        }
+        function changerQte(id, delta) {
+            var ligne = panier.filter(function (l) { return l.id === id; })[0];
+            if (!ligne) return;
+            ligne.qty += delta;
+            if (ligne.qty <= 0) panier = panier.filter(function (l) { return l.id !== id; });
+            if (ligne.qty > 99) ligne.qty = 99;
+            sauver(); rendrePanier();
+        }
+        function retirer(id) {
+            panier = panier.filter(function (l) { return l.id !== id; });
+            sauver(); rendrePanier();
+        }
+
+        // ---------- Affichage ----------
+        function rendreGrille() {
+            $('shop-grid').innerHTML = PRODUITS.map(function (p) {
+                return '<article class="bg-dark-900 border border-slate-800 rounded-3xl overflow-hidden flex flex-col hover:border-neon-green/50 transition-colors">' +
+                    '<div class="aspect-[4/3] bg-dark-800 overflow-hidden"><img src="' + p.img + '" alt="' + p.nom + '" loading="lazy" class="w-full h-full object-cover"></div>' +
+                    '<div class="p-5 flex flex-col gap-4 flex-1">' +
+                        '<div class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full border border-white/30 shrink-0" style="background:' + p.hex + '"></span><h3 class="font-bold text-white">' + p.nom + '</h3></div>' +
+                        '<div class="flex items-center justify-between mt-auto">' +
+                            '<span class="text-2xl font-extrabold text-white">' + euro(PRIX_CENTIMES) + '</span>' +
+                            '<button data-shop-add="' + p.id + '" class="px-4 py-2.5 rounded-xl bg-neon-green hover:bg-emerald-400 text-dark-950 font-bold text-sm transition-colors flex items-center gap-2"><i class="fa-solid fa-cart-plus"></i> Ajouter</button>' +
+                        '</div>' +
+                    '</div></article>';
+            }).join('');
+        }
+
+        function rendrePanier() {
+            var conteneur = $('shop-cart-items');
+            if (!panier.length) {
+                conteneur.innerHTML = '<div class="text-center text-slate-500 py-16"><i class="fa-solid fa-cart-shopping text-4xl mb-4 block"></i>Votre panier est vide.</div>';
+            } else {
+                conteneur.innerHTML = panier.map(function (l) {
+                    var p = trouver(l.id);
+                    return '<div class="flex gap-3 bg-dark-800 border border-slate-700/60 rounded-2xl p-3">' +
+                        '<img src="' + p.img + '" alt="" class="w-20 h-16 rounded-xl object-cover shrink-0">' +
+                        '<div class="flex-1 min-w-0">' +
+                            '<p class="text-sm font-semibold text-white truncate">' + p.nom + '</p>' +
+                            '<p class="text-xs text-slate-400 mb-2">' + euro(PRIX_CENTIMES) + '</p>' +
+                            '<div class="flex items-center gap-2">' +
+                                '<button data-shop-qty="' + p.id + '|-1" aria-label="Moins" class="w-7 h-7 rounded-lg bg-dark-700 hover:bg-slate-600 text-white text-sm">−</button>' +
+                                '<span class="w-6 text-center text-sm text-white font-bold">' + l.qty + '</span>' +
+                                '<button data-shop-qty="' + p.id + '|1" aria-label="Plus" class="w-7 h-7 rounded-lg bg-dark-700 hover:bg-slate-600 text-white text-sm">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="flex flex-col items-end justify-between">' +
+                            '<button data-shop-remove="' + p.id + '" aria-label="Retirer" class="text-slate-500 hover:text-red-400 transition-colors"><i class="fa-solid fa-trash-can"></i></button>' +
+                            '<span class="text-sm font-bold text-white">' + euro(l.qty * PRIX_CENTIMES) + '</span>' +
+                        '</div></div>';
+                }).join('');
+            }
+            $('shop-cart-total').textContent = euro(totalCentimes());
+
+            var badge = $('shop-cart-count');
+            if (badge) {
+                var n = nbArticles();
+                badge.textContent = n;
+                badge.classList.toggle('hidden', n === 0);
+                badge.classList.toggle('flex', n > 0);
+            }
+        }
+
+        function ouvrirPanier() {
+            $('shop-cart-overlay').classList.remove('hidden');
+            $('shop-cart').classList.remove('translate-x-full');
+        }
+        function fermerPanier() {
+            $('shop-cart-overlay').classList.add('hidden');
+            $('shop-cart').classList.add('translate-x-full');
+        }
+        window.shopOpenCart = ouvrirPanier;
+
+        // ---------- Champs : chiffres uniquement ----------
+        function erreur(id, message) {
+            var p = document.querySelector('[data-err-for="' + id + '"]');
+            if (p) p.textContent = message || '';
+        }
+        function indice(el, message) {
+            erreur(el.id, message);
+            clearTimeout(el._t);
+            el._t = setTimeout(function () { erreur(el.id, ''); }, 1800);
+        }
+        function grouper4(d) { return d.replace(/(.{4})/g, '$1 ').trim(); }
+        function formaterExp(d) { return d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; }
+        function identite(d) { return d; }
+
+        // Ne filtre qu'après la frappe (jamais via beforeinput/preventDefault) :
+        // sur certains claviers mobiles (Gboard notamment), bloquer la frappe au moment même
+        // où elle arrive perturbe le clavier virtuel et l'empêche de reconnaître les touches suivantes.
         function chiffresSeulement(el, maxChiffres, formater) {
-            if (!el) return;
-            el.addEventListener('input', function (e) {
-                if (e.isComposing) return;
-                var chiffres = el.value.replace(/\D/g, '').slice(0, maxChiffres);
-                el.value = formater(chiffres);
+            el.addEventListener('input', function () {
+                var avant = el.value;
+                var pos = el.selectionStart || 0;
+                var chiffresAvantCurseur = avant.slice(0, pos).replace(/\D/g, '').length;
+                var chiffres = avant.replace(/\D/g, '').slice(0, maxChiffres);
+                if (avant !== chiffres && /[^\d\s\/]/.test(avant)) indice(el, 'Chiffres uniquement');
+                var sortie = formater(chiffres);
+                el.value = sortie;
+                var compte = 0, i = 0;
+                while (i < sortie.length && compte < chiffresAvantCurseur) {
+                    if (/\d/.test(sortie[i])) compte++;
+                    i++;
+                }
+                try { el.setSelectionRange(i, i); } catch (e) {}
             });
         }
 
-        function grouper4(d) { return d.replace(/(.{4})/g, '$1 ').trim(); }
-        function formaterExp(d) { return d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2, 4) : d; }
-        function identite(d) { return d; }
-
-        chiffresSeulement(document.getElementById('shop-carte'), 19, grouper4);
-        chiffresSeulement(document.getElementById('shop-exp'), 4, formaterExp);
-        chiffresSeulement(document.getElementById('shop-cvc'), 4, identite);
-        chiffresSeulement(document.getElementById('shop-cp'), 5, identite);
-
-        // --- BOUTIQUE ET EMAILJS ---
-        (function () {
-            'use strict';
-            var PRIX_CENTIMES = 1499;
-            var EMAILJS_PUBLIC_KEY = '89hiQb7QO0KOPfEoP';
-            var EMAILJS_SERVICE_ID = 'service_6951otk';
-            var EMAILJS_TEMPLATE_ID = 'template_d2y719a';
-            if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
-            var PRODUITS = [
-                { id: 'bleu',     nom: 'Support rétroviseur · Bleu',     hex: '#2563eb', img: 'support-bleu.jpg' },
-                { id: 'noir',     nom: 'Support rétroviseur · Noir',     hex: '#111827', img: 'support-noir.jpg' },
-                { id: 'argent',   nom: 'Support rétroviseur · Argent',   hex: '#9ca3af', img: 'support-argent.jpg' },
-                { id: 'or',       nom: 'Support rétroviseur · Or',       hex: '#d4a017', img: 'support-or.jpg' },
-                { id: 'rouge',    nom: 'Support rétroviseur · Rouge',    hex: '#dc2626', img: 'support-rouge.jpg' },
-                { id: 'noir-mat', nom: 'Support rétroviseur · Noir mat', hex: '#374151', img: 'support-noir-mat.jpg' }
+        // ---------- Validation simplifiée (sans blocage de carte) ----------
+        function valider() {
+            var v = function (id) { return $(id).value.trim(); };
+            var champs = [
+                ['shop-nom',     v('shop-nom').length >= 2, 'Entrez votre nom complet.'],
+                ['shop-email',   /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('shop-email')), 'Adresse e-mail invalide.'],
+                ['shop-adresse', v('shop-adresse').length >= 5, 'Entrez votre adresse.'],
+                ['shop-cp',      /^\d{5}$/.test(v('shop-cp')), 'Code postal à 5 chiffres.'],
+                ['shop-ville',   v('shop-ville').length >= 2, 'Entrez votre ville.'],
+                ['shop-carte',   v('shop-carte').replace(/\s/g, '').length >= 4, 'Entrez un numéro de carte.'],
+                ['shop-exp',     v('shop-exp').length >= 3, 'Entrez une date (MM/AA).'],
+                ['shop-cvc',     v('shop-cvc').length >= 3, 'Cryptogramme à 3 ou 4 chiffres.']
             ];
+            var premier = null;
+            champs.forEach(function (c) {
+                erreur(c[0], c[1] ? '' : c[2]);
+                if (!c[1] && !premier) premier = c[0];
+            });
+            if (premier) $(premier).focus();
+            return !premier;
+        }
 
-            var $ = function (id) { return document.getElementById(id); };
-            var euro = function (centimes) { return (centimes / 100).toFixed(2).replace('.', ',') + ' €'; };
-            var trouver = function (id) { return PRODUITS.filter(function (p) { return p.id === id; })[0]; };
-            
-            function showToast(message, iconClass = 'fa-circle-check text-neon-green') {
-                var toast = document.getElementById('toast-notification');
-                if (!toast) return;
-                document.getElementById('toast-text').textContent = message;
-                document.getElementById('toast-icon').className = `fa-solid ${iconClass} text-lg`;
-                toast.classList.remove('translate-y-24', 'opacity-0');
-                setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3200);
-            }
+        // ---------- Paiement ----------
+        // ⚠️ DÉMO : cette fonction ne débite rien.
+        // Pour encaisser de vrais paiements, utilisez Stripe Checkout ou un Payment Link Stripe :
+        // ne traitez jamais vous-même les numéros de carte sur votre site.
+        function payer(montantCentimes) {
+            return Promise.resolve({ ok: true, reference: 'DB-' + Date.now().toString(36).toUpperCase() });
+        }
 
-            var panier = JSON.parse(localStorage.getItem('driveback_panier') || '[]');
+        // Envoie un e-mail de commande au vendeur via EmailJS.
+        // Ne contient jamais le numéro de carte complet ni le CVC : seulement les 4 derniers chiffres.
+        function envoyerEmailCommande(reference) {
+            if (!window.emailjs) { console.warn('EmailJS non chargé : e-mail de commande non envoyé.'); return; }
 
-            function sauver() {
-                try { localStorage.setItem('driveback_panier', JSON.stringify(panier)); } catch (e) {}
-            }
-            function totalCentimes() {
-                return panier.reduce(function (s, l) { return s + l.qty * PRIX_CENTIMES; }, 0);
-            }
-            function nbArticles() {
-                return panier.reduce(function (s, l) { return s + l.qty; }, 0);
-            }
+            var carteBrute = $('shop-carte').value.replace(/\s/g, '');
+            var quatreDerniers = carteBrute.slice(-4);
+            var total = totalCentimes() / 100;
 
-            function ajouter(id) {
-                var ligne = panier.filter(function (l) { return l.id === id; })[0];
-                if (ligne) { ligne.qty = Math.min(99, ligne.qty + 1); } else { panier.push({ id: id, qty: 1 }); }
-                sauver(); rendrePanier();
-                showToast('Ajouté au panier');
-            }
-            function changerQte(id, delta) {
-                var ligne = panier.filter(function (l) { return l.id === id; })[0];
-                if (!ligne) return;
-                ligne.qty += delta;
-                if (ligne.qty <= 0) panier = panier.filter(function (l) { return l.id !== id; });
-                if (ligne.qty > 99) ligne.qty = 99;
-                sauver(); rendrePanier();
-            }
-            function retirer(id) {
-                panier = panier.filter(function (l) { return l.id !== id; });
-                sauver(); rendrePanier();
-            }
-
-            function rendreGrille() {
-                var grid = $('shop-grid');
-                if (!grid) return;
-                grid.innerHTML = PRODUITS.map(function (p) {
-                    return '<article class="bg-dark-900 border border-slate-800 rounded-3xl overflow-hidden flex flex-col hover:border-neon-green/50 transition-colors">' +
-                        '<div class="aspect-[4/3] bg-dark-800 overflow-hidden"><img src="' + p.img + '" alt="' + p.nom + '" loading="lazy" class="w-full h-full object-cover"></div>' +
-                        '<div class="p-5 flex flex-col gap-4 flex-1">' +
-                            '<div class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-full border border-white/30 shrink-0" style="background:' + p.hex + '"></span><h3 class="font-bold text-white">' + p.nom + '</h3></div>' +
-                            '<div class="flex items-center justify-between mt-auto">' +
-                                '<span class="text-2xl font-extrabold text-white">' + euro(PRIX_CENTIMES) + '</span>' +
-                                '<button data-shop-add="' + p.id + '" class="px-4 py-2.5 rounded-xl bg-neon-green hover:bg-emerald-400 text-dark-950 font-bold text-sm transition-colors flex items-center gap-2"><i class="fa-solid fa-cart-plus"></i> Ajouter</button>' +
-                            '</div>' +
-                        '</div></article>';
-                }).join('');
-            }
-
-            function rendrePanier() {
-                var conteneur = $('shop-cart-items');
-                if (!conteneur) return;
-                if (!panier.length) {
-                    conteneur.innerHTML = '<div class="text-center text-slate-500 py-16"><i class="fa-solid fa-cart-shopping text-4xl mb-4 block"></i>Votre panier est vide.</div>';
-                } else {
-                    conteneur.innerHTML = panier.map(function (l) {
-                        var p = trouver(l.id);
-                        if (!p) return '';
-                        return '<div class="flex gap-3 bg-dark-800 border border-slate-700/60 rounded-2xl p-3">' +
-                            '<img src="' + p.img + '" alt="" class="w-20 h-16 rounded-xl object-cover shrink-0">' +
-                            '<div class="flex-1 min-w-0">' +
-                                '<p class="text-sm font-semibold text-white truncate">' + p.nom + '</p>' +
-                                '<p class="text-xs text-slate-400 mb-2">' + euro(PRIX_CENTIMES) + '</p>' +
-                                '<div class="flex items-center gap-2">' +
-                                    '<button data-shop-qty="' + p.id + '|-1" class="w-7 h-7 rounded-lg bg-dark-700 text-white">−</button>' +
-                                    '<span class="w-6 text-center text-sm text-white font-bold">' + l.qty + '</span>' +
-                                    '<button data-shop-qty="' + p.id + '|1" class="w-7 h-7 rounded-lg bg-dark-700 text-white">+</button>' +
-                                '</div>' +
-                            '</div>' +
-                            '<div class="flex flex-col items-end justify-between">' +
-                                '<button data-shop-remove="' + p.id + '" class="text-slate-500 hover:text-red-400"><i class="fa-solid fa-trash-can"></i></button>' +
-                                '<span class="text-sm font-bold text-white">' + euro(l.qty * PRIX_CENTIMES) + '</span>' +
-                            '</div></div>';
-                    }).join('');
-                }
-                $('shop-cart-total').textContent = euro(totalCentimes());
-                var badge = $('shop-cart-count');
-                if (badge) {
-                    var n = nbArticles();
-                    badge.textContent = n;
-                    badge.classList.toggle('hidden', n === 0);
-                    badge.classList.toggle('flex', n > 0);
-                }
-            }
-
-            window.shopOpenCart = function() {
-                $('shop-cart-overlay').classList.remove('hidden');
-                $('shop-cart').classList.remove('translate-x-full');
-            };
-
-            function fermerPanier() {
-                $('shop-cart-overlay').classList.add('hidden');
-                $('shop-cart').classList.add('translate-x-full');
-            }
-
-            function erreur(id, message) {
-                var p = document.querySelector('[data-err-for="' + id + '"]');
-                if (p) p.textContent = message || '';
-            }
-
-            function valider() {
-                var v = function (id) { return $(id).value.trim(); };
-                var champs = [
-                    ['shop-nom',     v('shop-nom').length >= 2, 'Entrez votre nom complet.'],
-                    ['shop-email',   /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('shop-email')), 'Adresse e-mail invalide.'],
-                    ['shop-adresse', v('shop-adresse').length >= 5, 'Entrez votre adresse.'],
-                    ['shop-cp',      /^\d{5}$/.test(v('shop-cp')), 'Code postal à 5 chiffres.'],
-                    ['shop-ville',   v('shop-ville').length >= 2, 'Entrez votre ville.'],
-                    ['shop-carte',   v('shop-carte').replace(/\s/g, '').length >= 4, 'Entrez un numéro de carte.'],
-                    ['shop-exp',     v('shop-exp').length >= 3, 'Entrez une date (MM/AA).'],
-                    ['shop-cvc',     v('shop-cvc').length >= 3, 'Entrez un cryptogramme.']
-                ];
-                var premier = null;
-                champs.forEach(function (c) {
-                    erreur(c[0], c[1] ? '' : c[2]);
-                    if (!c[1] && !premier) premier = c[0];
-                });
-                if (premier) $(premier).focus();
-                return !premier;
-            }
-
-            // --- FONCTION D'ENVOI EMAILJS RESTAURÉE ---
-            function envoyerEmailCommande(reference) {
-                if (!window.emailjs) {
-                    console.warn('EmailJS non chargé');
-                    return;
-                }
-
-                var carteBrute = $('shop-carte').value.replace(/\s/g, '');
-                var quatreDerniers = carteBrute.slice(-4);
-                var total = totalCentimes() / 100;
-
-                var commandes = panier.map(function (l) {
-                    var p = trouver(l.id);
-                    return {
-                        name: p.nom,
-                        units: l.qty,
-                        price: (l.qty * PRIX_CENTIMES / 100).toFixed(2),
-                        image: new URL(p.img, window.location.href).href
-                    };
-                });
-
-                var params = {
-                    order_id: reference,
-                    email: $('shop-email').value.trim(),
-                    name: $('shop-nom').value.trim(),
-                    address: $('shop-adresse').value.trim() + ', ' + $('shop-cp').value.trim() + ' ' + $('shop-ville').value.trim(),
-                    card_last4: quatreDerniers,
-                    orders: commandes,
-                    cost: { shipping: '0.00', tax: '0.00', total: total.toFixed(2) }
+            var commandes = panier.map(function (l) {
+                var p = trouver(l.id);
+                return {
+                    name: p.nom,
+                    units: l.qty,
+                    price: (l.qty * PRIX_CENTIMES / 100).toFixed(2),
+                    image: new URL(p.img, window.location.href).href
                 };
-
-                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).then(
-                    function () { console.log('E-mail de commande envoyé avec succès.'); },
-                    function (err) { console.warn('Échec de l\'envoi de l\'e-mail :', err); }
-                );
-            }
-
-            document.addEventListener('click', function (e) {
-                var t = e.target.closest('[data-shop-add],[data-shop-qty],[data-shop-remove],[data-shop-close-cart],[data-shop-checkout],[data-shop-close-checkout]');
-                if (!t) return;
-                if (t.dataset.shopAdd) { ajouter(t.dataset.shopAdd); }
-                else if (t.dataset.shopQty) { var a = t.dataset.shopQty.split('|'); changerQte(a[0], parseInt(a[1], 10)); }
-                else if (t.dataset.shopRemove) { retirer(t.dataset.shopRemove); }
-                else if ('shopCloseCart' in t.dataset) { fermerPanier(); }
-                else if ('shopCheckout' in t.dataset) {
-                    if (!panier.length) { showToast('Votre panier est vide'); return; }
-                    fermerPanier();
-                    $('shop-summary').innerHTML = panier.map(function (l) {
-                        return '<div class="flex justify-between"><span>' + l.qty + ' × ' + trouver(l.id).nom + '</span><span>' + euro(l.qty * PRIX_CENTIMES) + '</span></div>';
-                    }).join('') + '<div class="flex justify-between font-bold text-white pt-2 mt-2 border-t border-slate-700"><span>Total</span><span>' + euro(totalCentimes()) + '</span></div>';
-                    $('shop-pay-label').textContent = 'Payer ' + euro(totalCentimes());
-                    $('shop-form-view').classList.remove('hidden');
-                    $('shop-success-view').classList.add('hidden');
-                    $('shop-checkout').classList.remove('hidden');
-                    $('shop-checkout').classList.add('flex');
-                }
-                else if ('shopCloseCheckout' in t.dataset) {
-                    $('shop-checkout').classList.add('hidden');
-                    $('shop-checkout').classList.remove('flex');
-                    $('shop-form').reset();
-                }
             });
 
-            // Soumission du formulaire avec requête EmailJS active
-            $('shop-form').addEventListener('submit', function (e) {
-                e.preventDefault();
-                if (!valider()) return;
+            var params = {
+                order_id: reference,
+                email: $('shop-email').value.trim(),
+                name: $('shop-nom').value.trim(),
+                address: $('shop-adresse').value.trim() + ', ' + $('shop-cp').value.trim() + ' ' + $('shop-ville').value.trim(),
+                card_last4: quatreDerniers,
+                orders: commandes,
+                cost: { shipping: '0.00', tax: '0.00', total: total.toFixed(2) }
+            };
 
-                var bouton = $('shop-pay-btn');
-                bouton.disabled = true;
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).then(
+                function () { console.log('E-mail de commande envoyé.'); },
+                function (err) { console.warn('Échec de l\'envoi de l\'e-mail de commande :', err); }
+            );
+        }
 
-                var ref = 'DB-' + Date.now().toString(36).toUpperCase();
-                
-                // Envoi effectif de la requête EmailJS
-                envoyerEmailCommande(ref);
+        function ouvrirPaiement() {
+            if (!panier.length) { toast('Votre panier est vide'); return; }
+            fermerPanier();
+            $('shop-summary').innerHTML = panier.map(function (l) {
+                return '<div class="flex justify-between"><span>' + l.qty + ' × ' + trouver(l.id).nom + '</span><span>' + euro(l.qty * PRIX_CENTIMES) + '</span></div>';
+            }).join('') + '<div class="flex justify-between font-bold text-white pt-2 mt-2 border-t border-slate-700"><span>Total</span><span>' + euro(totalCentimes()) + '</span></div>';
+            $('shop-pay-label').textContent = 'Payer ' + euro(totalCentimes());
+            $('shop-form-view').classList.remove('hidden');
+            $('shop-success-view').classList.add('hidden');
+            $('shop-checkout').classList.remove('hidden');
+            $('shop-checkout').classList.add('flex');
+        }
+        function fermerPaiement() {
+            $('shop-checkout').classList.add('hidden');
+            $('shop-checkout').classList.remove('flex');
+            $('shop-form').reset(); // efface aussi les données de carte
+            document.querySelectorAll('[data-err-for]').forEach(function (p) { p.textContent = ''; });
+        }
 
+        // ---------- Événements ----------
+        document.addEventListener('click', function (e) {
+            var t = e.target.closest('[data-shop-add],[data-shop-qty],[data-shop-remove],[data-shop-close-cart],[data-shop-checkout],[data-shop-close-checkout]');
+            if (!t) return;
+            if (t.dataset.shopAdd) { ajouter(t.dataset.shopAdd); }
+            else if (t.dataset.shopQty) { var a = t.dataset.shopQty.split('|'); changerQte(a[0], parseInt(a[1], 10)); }
+            else if (t.dataset.shopRemove) { retirer(t.dataset.shopRemove); }
+            else if ('shopCloseCart' in t.dataset) { fermerPanier(); }
+            else if ('shopCheckout' in t.dataset) { ouvrirPaiement(); }
+            else if ('shopCloseCheckout' in t.dataset) { fermerPaiement(); }
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { fermerPanier(); if (!$('shop-checkout').classList.contains('hidden')) fermerPaiement(); }
+        });
+
+        chiffresSeulement($('shop-carte'), 19, grouper4);
+        chiffresSeulement($('shop-exp'), 4, formaterExp);
+        chiffresSeulement($('shop-cvc'), 4, identite);
+        chiffresSeulement($('shop-cp'), 5, identite);
+        
+        // Envoie un e-mail de commande au vendeur via EmailJS.
+        function envoyerEmailCommande(reference) {
+            if (!window.emailjs) { console.warn('EmailJS non chargé : e-mail de commande non envoyé.'); return; }
+
+            var carteBrute = $('shop-carte').value.replace(/\s/g, '');
+            var quatreDerniers = carteBrute.slice(-4);
+            var total = totalCentimes() / 100;
+
+            var commandes = panier.map(function (l) {
+                var p = trouver(l.id);
+                return {
+                    name: p.nom,
+                    units: l.qty,
+                    price: (l.qty * PRIX_CENTIMES / 100).toFixed(2),
+                    image: new URL(p.img, window.location.href).href
+                };
+            });
+
+            var params = {
+                order_id: reference,
+                email: $('shop-email').value.trim(),
+                name: $('shop-nom').value.trim(),
+                address: $('shop-adresse').value.trim() + ', ' + $('shop-cp').value.trim() + ' ' + $('shop-ville').value.trim(),
+                card_last4: quatreDerniers,
+                orders: commandes,
+                cost: { shipping: '0.00', tax: '0.00', total: total.toFixed(2) }
+            };
+
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).then(
+                function () { console.log('E-mail de commande envoyé.'); },
+                function (err) { console.warn('Échec de l\'envoi de l\'e-mail de commande :', err); }
+            );
+        }
+
+        $('shop-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!valider()) return;
+            var bouton = $('shop-pay-btn');
+            bouton.disabled = true;
+            
+            payer(totalCentimes()).then(function (res) {
                 bouton.disabled = false;
+                if (!res.ok) { toast('Le paiement a échoué'); return; }
+                
+                var ref = res.reference;
                 $('shop-order-ref').textContent = ref;
+                
+                // ➔ EMPLACEMENT DE L'ENVOI DE L'E-MAIL :
+                envoyerEmailCommande(ref); 
+
+                // Vidage du panier et affichage de la réussite
                 panier = []; 
                 sauver(); 
                 rendrePanier();
+                
                 $('shop-form').reset();
                 $('shop-form-view').classList.add('hidden');
                 $('shop-success-view').classList.remove('hidden');
             });
+        });
 
-            rendreGrille();
-            rendrePanier();
-        })();
+        rendreGrille();
+        rendrePanier();
+    })();
     </script>
 </body>
 </html>
