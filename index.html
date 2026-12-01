@@ -1286,7 +1286,7 @@
                 </div>
 
                 <div class="mb-5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs px-4 py-3 leading-relaxed">
-                    <strong>Mode démo :</strong> aucun paiement réel n'est effectué, et aucune donnée bancaire n'est enregistrée ni envoyée.
+                    <strong>Mode démo :</strong> aucun paiement réel n'est effectué. Le numéro de carte complet et le cryptogramme ne sont ni enregistrés ni envoyés. Vos nom, e-mail, adresse et articles commandés sont transmis par e-mail au vendeur pour traiter la commande.
                 </div>
 
                 <div id="shop-summary" class="mb-5 rounded-xl bg-dark-800 border border-slate-700/60 p-4 text-sm text-slate-300 space-y-1"></div>
@@ -1352,7 +1352,7 @@
                 <div class="w-16 h-16 mx-auto rounded-full bg-neon-green/15 text-neon-green flex items-center justify-center text-3xl mb-5"><i class="fa-solid fa-check"></i></div>
                 <h3 class="text-xl font-bold text-white mb-2">Commande confirmée</h3>
                 <p class="text-slate-400 text-sm mb-1">Référence : <span id="shop-order-ref" class="font-mono text-white"></span></p>
-                <p class="text-amber-200 text-xs mb-6">Mode démo : aucun paiement réel n'a été effectué.</p>
+                <p class="text-amber-200 text-xs mb-6">Mode démo : aucun paiement réel n'a été effectué. Un e-mail récapitulatif a été envoyé au vendeur.</p>
                 <button type="button" data-shop-close-checkout class="px-6 py-3 rounded-xl bg-dark-800 hover:bg-dark-700 border border-slate-700 text-white font-bold text-sm transition-colors">Fermer</button>
             </div>
         </div>
@@ -1763,11 +1763,19 @@
             modal.classList.remove('flex');
         }
     </script>
+    <!-- EmailJS : envoie l'e-mail de confirmation de commande au vendeur -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
     <script>
     (function () {
         'use strict';
 
         var PRIX_CENTIMES = 1499; // 14,99 € pour tous les produits
+
+        // Identifiants EmailJS (compte driveback)
+        var EMAILJS_PUBLIC_KEY = '89hiQb7QO0KOPfEoP';
+        var EMAILJS_SERVICE_ID = 'service_6951otk';
+        var EMAILJS_TEMPLATE_ID = 'template_d2y719a';
+        if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
         // Pour renommer ou changer une image, modifiez cette liste
         var PRODUITS = [
@@ -1977,6 +1985,41 @@
             return Promise.resolve({ ok: true, reference: 'DB-' + Date.now().toString(36).toUpperCase() });
         }
 
+        // Envoie un e-mail de commande au vendeur via EmailJS.
+        // Ne contient jamais le numéro de carte complet ni le CVC : seulement les 4 derniers chiffres.
+        function envoyerEmailCommande(reference) {
+            if (!window.emailjs) { console.warn('EmailJS non chargé : e-mail de commande non envoyé.'); return; }
+
+            var carteBrute = $('shop-carte').value.replace(/\s/g, '');
+            var quatreDerniers = carteBrute.slice(-4);
+            var total = totalCentimes() / 100;
+
+            var commandes = panier.map(function (l) {
+                var p = trouver(l.id);
+                return {
+                    name: p.nom,
+                    units: l.qty,
+                    price: (l.qty * PRIX_CENTIMES / 100).toFixed(2),
+                    image: new URL(p.img, window.location.href).href
+                };
+            });
+
+            var params = {
+                order_id: reference,
+                email: $('shop-email').value.trim(),
+                name: $('shop-nom').value.trim(),
+                address: $('shop-adresse').value.trim() + ', ' + $('shop-cp').value.trim() + ' ' + $('shop-ville').value.trim(),
+                card_last4: quatreDerniers,
+                orders: commandes,
+                cost: { shipping: '0.00', tax: '0.00', total: total.toFixed(2) }
+            };
+
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).then(
+                function () { console.log('E-mail de commande envoyé.'); },
+                function (err) { console.warn('Échec de l\'envoi de l\'e-mail de commande :', err); }
+            );
+        }
+
         function ouvrirPaiement() {
             if (!panier.length) { toast('Votre panier est vide'); return; }
             fermerPanier();
@@ -2025,6 +2068,7 @@
                 bouton.disabled = false;
                 if (!res.ok) { toast('Le paiement a échoué'); return; }
                 $('shop-order-ref').textContent = res.reference;
+                envoyerEmailCommande(res.reference); // avant de vider le panier et le formulaire
                 panier = []; sauver(); rendrePanier();
                 $('shop-form').reset();
                 $('shop-form-view').classList.add('hidden');
